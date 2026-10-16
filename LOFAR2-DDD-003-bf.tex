@@ -39,7 +39,7 @@
 
 \title{LOFAR2 Data Definition Document 003 \\ --- \\ Beamformed Data\\
   {\normalsize Document ID: LOFAR2-DDD-003} \\
-  {\normalsize Version 1.00.00} \\
+  {\normalsize Version 1.01.00} \\
    {\normalsize Persistent DOI: XXXXXX} \\
 \author{ \parbox{\linewidth}{\centering V.~Kondratiev, S.~ter~Veen, and \\the LOFAR2.0 Data Working Group} }
 \date{\small{Compilation Date: \today}}
@@ -244,9 +244,9 @@ This overall structure can be represented as a HDF5 hierarchy, for example:
 
 %\begin{lstlisting}
 \begin{Verbatim}[commandchars=\\\{\}]
-L1002977_B000_S0_P000_bf.h5     .. Group      .. Root level of the HDF5 file
+L1002977_*_bf.h5                .. Group      .. Root level of the HDF5 file
 |-- SUB_ARRAY_PONTING_000       .. Group      .. First Sub-Array Pointing group
-|   |-- BEAM_000                .. Group      .. First Beam group
+|   |-- BEAM_\textcolor{blue}{0}000               .. Group      .. First Beam group
 |   |   |-- COORDINATES         .. Group      .. First Coordinates group
 |   |   |  |-- COORDINATE_0     .. Group      .. Time Coordinates group (LinearCoord)
 |   |   |  `-- COORDINATE_1     .. Group      .. Frequency Coordinates group (TabularCoord)
@@ -262,7 +262,7 @@ L1002977_B000_S0_P000_bf.h5     .. Group      .. Root level of the HDF5 file
 |   |   |-- QUANTIZED_STOKES_1  .. Group      .. First quantized Stokes (Q)  group
 |   |   |-- QUANTIZED_STOKES_2  .. Group      .. First quantized Stokes (U)  group
 |   |   `-- QUANTIZED_STOKES_3  .. Group      .. First quantized Stokes (V)  group
-|   |-- BEAM_001                .. Group      .. Second Beam beam group
+|   |-- BEAM_\textcolor{blue}{0}001               .. Group      .. Second Beam beam group
 |   |   |-- COORDINATES
 |   |   |   |-- COORDINATE_0
 |   |   |   `-- COORDINATE_1
@@ -273,11 +273,11 @@ L1002977_B000_S0_P000_bf.h5     .. Group      .. Root level of the HDF5 file
 |   |   |-- QUANTIZED_STOKES_0
 |   |   |...
 |   |   `-- QUANTIZED_STOKES_3
-|   `-- BEAM_{NNN}              .. Group      .. N-th Beam beam group of SAP0 Group
+|   `-- BEAM_{\textcolor{blue}{N}NNN}             .. Group      .. N-th Beam beam group of SAP0 Group
 |-- SUB_ARRAY_PONTING_001       .. Group      .. Second Sub-Array Pointing group
-|   |-- BEAM_000
+|   |-- BEAM_\textcolor{blue}{0}000
 |   |...
-|   `-- BEAM_{MMM}              .. Group      .. M-th Beam beam group of SAP1 Group
+|   `-- BEAM_{\textcolor{blue}{M}MMM}             .. Group      .. M-th Beam beam group of SAP1 Group
 |...
 `-- SUB_ARRAY_PONTING_{WWW}     .. Group      .. W-th Sub-Array Pointing group
 \textcolor{blue}{
@@ -333,7 +333,7 @@ The main building blocks of the BF HDF5 file are:
   maximum number of \texttt{Sub-Array Pointing Groups} in a BF H5
   file.  See Section \ref{sec:sub-array pointing group} for details.
 
-\item \textbf{Beam Groups} (\verb|BEAM_{NNN}|). Each observation beam is stored as a
+\item \textbf{Beam Groups} (\texttt{BEAM\_\{\textcolor{blue}{N}NNN\}}). Each observation beam is stored as a
   separate group within the \texttt{Sub-Array Pointing Groups}, each
   containing its own set of \texttt{Coordinate} and \texttt{Stokes
     Datasets} or \texttt{Quantized Stokes Datasets} with the data.
@@ -362,11 +362,11 @@ are replaced with \texttt{Quantized Stokes Groups} for each Beam. Each \texttt{Q
 \verb|QUANTIZED_DATA|, but also datasets with scales \verb|SCALE| and offsets \verb|OFFSET| needed to recover the original data.
 Either \verb|STOKES_{N}| or \verb|QUANTIZED_STOKES_{N}| will be used to store the data, but not both. See Section \ref{sec:QuantizedStokes} for details.
 
-\item \textbf{Antenna Group} (\verb|ANTENNA|). This group can be found on the \texttt{Root} level of the file. It has few attributes common between different antenna fields and also serves as aggregator container for all individual \texttt{Antenna Field Groups} (for details see Section \ref{sec:antenna group} below).
+\item \textbf{Antenna Group} (\texttt{\textcolor{blue}{ANTENNA}}). This group can be found on the \texttt{Root} level of the file. It has few attributes common between different antenna fields and also serves as aggregator container for all individual \texttt{Antenna Field Groups} (for details see Section \ref{sec:antenna group} below).
 
-\item \textbf{Antenna Field Groups} (\verb|ANTENNA_FIELD_{STATION}{FIELD}|). Each group is stored within \texttt{Antenna Group} and stores information related specifically to this antenna field as Attributes within the group, such as broken tiles/antennae information, antenna field position, phase reference, tiles rotation, elements offsets, etc. In the name of the \texttt{Antenna Field} the \verb|{STATION}| is the station name, e.g. CS007, RS305, DE601, and \verb|{FIELD}| is this station's antenna field, e.g. LBA, or HBA (for remote and international stations), or HBA0, HBA1 (for core stations). See Section \ref{sec:antenna field group} for details.
+\item \textbf{Antenna Field Groups} (\texttt{\textcolor{blue}{ANTENNA\_FIELD\_\{STATION\}\{FIELD\}}}). Each group is stored within \texttt{Antenna Group} and stores information related specifically to this antenna field as Attributes within the group, such as broken tiles/antennae information, antenna field position, phase reference, tiles rotation, elements offsets, etc. In the name of the \texttt{Antenna Field} the \verb|{STATION}| is the station name, e.g. CS007, RS305, DE601, and \verb|{FIELD}| is this station's antenna field, e.g. LBA, or HBA (for remote and international stations), or HBA0, HBA1 (for core stations). See Section \ref{sec:antenna field group} for details.
 
-\item \textbf{Beamformer Pipeline Groups} (\verb|BF_PIPELINE_{NNN}|). Each group is stored within the \texttt{Root} group and stores information about different beamformer pipelines (processes) performed on the input stations' data to form the output beams (coherent tied-array beams, or incoherent beams, or station's beam in fly's eye mode) and output data products (Stokes I, or IQUV, or XXYY, how many channels, sampling time, etc.). In LOFAR2.0 multiple beamformer pipelines can be executed on the same station's data. This group provides information about list of Sub-Array Poitings selected for this beamformer pipeline, list of stations used, number of tied-array rings formed, etc. Many of these parameters (but not all) can be also obtained through Attributes of the corresponding \texttt{Beam Group}, but with multiple beamformer pipelines the \verb|BF_PIPELINE_{NNN}| group provides encapsulated information about all online beamformer processing. See Section \ref{sec:beamformer pipeline group} for details.
+\item \textbf{Beamformer Pipeline Groups} (\texttt{\textcolor{blue}{BF\_PIPELINE\_\{NNN\}}}). Each group is stored within the \texttt{Root} group and stores information about different beamformer pipelines (processes) performed on the input stations' data to form the output beams (coherent tied-array beams, or incoherent beams, or station's beam in fly's eye mode) and output data products (Stokes I, or IQUV, or XXYY, how many channels, sampling time, etc.). In LOFAR2.0 multiple beamformer pipelines can be executed on the same station's data. This group provides information about list of Sub-Array Poitings selected for this beamformer pipeline, list of stations used, number of tied-array rings formed, etc. Many of these parameters (but not all) can be also obtained through Attributes of the corresponding \texttt{Beam Group}, but with multiple beamformer pipelines the \verb|BF_PIPELINE_{NNN}| group provides encapsulated information about all online beamformer processing. See Section \ref{sec:beamformer pipeline group} for details.
 
 
 \end{enumerate}
@@ -815,7 +815,7 @@ A BF file can contain one or more Sub-Array Pointings (SAPs), each of which is r
     \sc H5Type == Group & \sc & \sc & \\
     \hline 
     \textcolor{red}{\texttt{PROCESS\_HISTORY}} & \verb|---| & --- &  container for processing history for any of the SAPs \\
-    \verb|BEAM_{NNN}| & \verb|Group| & --- &  container for individual Beam objects \\
+    \texttt{BEAM\_\{\textcolor{blue}{NNNN}\}} & \verb|Group| & --- &  container for individual Beam objects. Number of digits is increased from 3 to 4 in comparison with LOFAR1 \\
     \hline
   \end{tabular}
   \caption{The Sub-Array Pointing Group Header Attributes}
@@ -857,7 +857,7 @@ The data definition for the \texttt{Processing History (PROCESS\_HISTORY)} Group
 %%_______________________________________________________________________________
 %% Subsection: The Beam Group (BEAM_NNN)
 \clearpage
-\subsection{The Beam Group ({\tt BEAM\_\{NNN\}})}
+\subsection{The Beam Group ({\tt BEAM\_\{NNNN\}})}
 \label{sec:Beam group}
 
 Each Sub-Array Pointing Group contains one or more Beam Groups. Table~\ref{tab:beam attributes} lists the attributes that are defined for each beam.
@@ -1269,6 +1269,7 @@ or removed (in \textcolor{red}{\bf red}) in the HDF5 metadata across all groups.
   \textcolor{blue}{\texttt{POINT\_DIRECTION\_TYPE}} & \verb|string| & \verb|`J2000'| & Coordinate system used \\
   \textcolor{blue}{\texttt{BF\_PIPELINES}} & \verb|array<int,1>| & --- & List of Beamformer Pipelines ID's for this Sub-Array Pointing \\
   \textcolor{red}{\texttt{PROCESS\_HISTORY}} & \verb|Group| & --- &  container for processing history for any of the SAPs \\
+  \texttt{BEAM\_\{\textcolor{blue}{NNNN}\}} & \verb|Group| & --- &  container for individual Beam objects. Number of digits is increased from 3 to 4 in comparison with LOFAR1 \\
   \hline
   \sc            & \sc & \sc & \\
   \sc            & \multicolumn{2}{l}{\sc\bf PROCESS\_HISTORY Group} & see Section~\ref{sec:processing history group} \\
@@ -1277,7 +1278,7 @@ or removed (in \textcolor{red}{\bf red}) in the HDF5 metadata across all groups.
   \textcolor{blue}{\texttt{GROUPTYPE}}   & \verb|string|          & \verb|`ProcessHistory'| & Group type  \\
   \hline
   \sc            & \sc & \sc & \\
-  \sc            & \multicolumn{2}{l}{\sc\bf BEAM\_\{NNN\} Group} & see Section~\ref{sec:Beam group} \\
+  \sc            & \multicolumn{2}{l}{\sc\bf BEAM\_\{\textcolor{blue}{NNNN}\} Group} & see Section~\ref{sec:Beam group}, \textcolor{blue}{number of digits should be increased to 4} \\
   \sc            & \sc & \sc & \\
   \hline
   \textcolor{blue}{\texttt{BEAM\_START\_UTC}}  & \verb|string| & --- & Start time for this Beam (UTC time) \\
@@ -1347,8 +1348,11 @@ or removed (in \textcolor{red}{\bf red}) in the HDF5 metadata across all groups.
 \section*{Document history}
 \addcontentsline{toc}{section}{Document history}
 
+\subsection*{Version 1.01.00}
+Added change to the number of digits in the \texttt{BEAM\_\{NNNN\}} group from 3 digits to 4 digits, also to match the number of digits in the filenames.
+
 \subsection*{Version 1.00.00}
-2026-10-09 --- Initial public release.
+Initial public release.
 
 
 
