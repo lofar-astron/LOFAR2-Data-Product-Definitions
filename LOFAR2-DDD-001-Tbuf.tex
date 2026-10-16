@@ -40,7 +40,7 @@
 
 \title{LOFAR2 Data Definition Document 001 \\ --- \\ Transient Buffer Time-Series Data \\
   {\normalsize Document ID: LOFAR2-DDD-001} \\
-  {\normalsize Version 1.00.00} \\
+  {\normalsize Version 1.01.00} \\
    {\normalsize Persistent DOI: XXXXXX} \\
 \author{ \parbox{\linewidth}{\centering S.~ter~Veen,  K. Mulrey, H.~Holties, and \\the LOFAR2.0 Data Working Group} }
 \date{\small{Compile Date: \today}} 
@@ -683,7 +683,7 @@ position of each antenna feed.
     \small \texttt{DIPOLE\_CALIBRATION\_GAIN\_CURVE} & \verb|array<complex,1>| & [0.8+1.3i,0.7+1.2i, ...] & DDD v1.0.0& Calibration values applied to each subband for this dipole. Value for 512 subbands. For Pol X, the values are (XX) For Polarisation Y, the values are (YY)\\
     \small \textit{\texttt{DIPOLE\_CALIBRATION\_GAIN\_CURVE\_CROSSTALK}} & \verb|array<complex,1>| &  [0.8+1.3i,1.1+1.2i,...] & DDD v1.0.0& Calibration values applied to each subband for this dipole as the contribution from the other polarization. Value for 512 subbands. For Pol X, this store the values of XY from the calibration jones matrix. For Polarisation Y, this stores the values of YX\\
     \small \textit{\texttt{TILE\_ANTENNAS\_ENABLED}} & \texttt{array<bool,16>} & [T,F,F,F,...] & DDD v1.0.0& Antennas within the tile on or off.  \\
-    \small \textit{\texttt{TILE\_ANTENNA\_POSITION\_OFFSET}} & \texttt{array<bool,16>} & [1.2,1.2,0] & DDD v1.0.0& Antenna offset relative  to the tile center and in the same frame as the tile center as given by \texttt{ANTENNA\_POSITION}.  \\
+    \small \textit{\texttt{TILE\_ANTENNA\_POSITION\_OFFSET}} & \texttt{array<float,16>} & [1.2,1.2,0] & DDD v1.0.0& Antenna offset relative  to the tile center and in the same frame as the tile center as given by \texttt{ANTENNA\_POSITION}.  \\
     \small \textit{\texttt{TILE\_ANTENNA\_POSITION\_OFFSET\_UNIT}} & \texttt{string} & m & DDD v1.0.0& Unit of the tile dipoles position offset.  \\
     \small \textit{\texttt{TILE\_BEAMFORMER\_DELAYS}} & \texttt{array<float,16>} & [0.25,0.75,2.25,...] & DDD v1.0.0& Delays for the different antennas in the tile beamformer.   \\
     \small \textit{\texttt{TILE\_BEAMFORMER\_DELAYS\_UNIT}} & \texttt{string} & ns & DDD v1.0.0 & Unit of tile beamformer delays. Default nanosecond.  \\
@@ -1040,6 +1040,8 @@ enhancements to reflect new insights and address noted short-comings.
   \tablelasttail{\hline}
   %% Table contents
   \begin{supertabular}{lllp{9.5cm}}
+    1.01.0 & 2026-10-09 & 4.4 & \texttt{TILE\_ANTENNA\_POSITION\_OFFSET} changed from bool to float \\
+    1.0.0 & 2026-10-09 & Some minor fixes \\
     0.05.00 & 2026-10-07 & 4.1, 4.2 &  Updated Common LOFAR attributes to version 2.0. This removed all \texttt{*PID} and \texttt{PROJECT\_PI} keywords. Moved GROUPTYPE of Root to specific attributes for this DDD. Removed \texttt{R<part>} from filename. \\
     0.04.00 & 2026-10-06 & all &  Updated document for LOFAR2.0. \texttt{AntennaFieldGroup} as replacement of the old \texttt{StationGroup}. \texttt{DIPOLE\_CALIBRATION} is captured in metadata again, rather than its own group. After approval of common attributes we can make it version 1.0. \\
     0.01.00 & 2025-06-13 & all   & Changes for LOFAR2.0 compared to LOFAR ICD: Removed Subband Groups. Introduced \texttt{AntennaFieldGroup}. Added keywords related to Tile beamformer. Renamed antenna IDs and adjusted appropriate ID keywords. Refined trigger group.   Moved \texttt{DIPOLE\_CALIBRATION} values to a separate group where calibration table can be stored. Adjusted document format to DDD template, including the common metadata group. Moved \texttt{ANTENNA\_SET} and \texttt{FILTER} to new \texttt{AntennaFieldGroup} \\
