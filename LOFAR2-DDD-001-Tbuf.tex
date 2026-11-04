@@ -40,7 +40,7 @@
 
 \title{LOFAR2 Data Definition Document 001 \\ --- \\ Transient Buffer Time-Series Data \\
   {\normalsize Document ID: LOFAR2-DDD-001} \\
-  {\normalsize Version 1.01.00} \\
+  {\normalsize Version 1.01.02} \\
    {\normalsize Persistent DOI: XXXXXX} \\
 \author{ \parbox{\linewidth}{\centering S.~ter~Veen,  K. Mulrey, H.~Holties, and \\the LOFAR2.0 Data Working Group} }
 \date{\small{Compile Date: \today}} 
@@ -670,7 +670,7 @@ position of each antenna feed.
     \small \textit{\texttt{CABLE\_MODEL}} & \verb|string| & '115m' &  DDD v1.0.0 & Model used for calculating \texttt{CABLE\_DELAY} and \texttt{CABLE\_LOSS}. \\
     \small \textit{\texttt{CABLE\_DELAY}} & \verb|double| & 3.26964e-7 &  DDD v1.0.0 & Delay that the cable connected to the RCU adds to the signal path. This is already corrected in the data, relative to the other antennas, up to 5 ns. \\
     \small \textit{\texttt{CABLE\_DELAY\_UNIT}} & \verb|string| & s & DDD v1.0.0 & Physical unit associated with \verb|CABLE_DELAY|. \\
-    \small \textit{\texttt{CABLE\_LOSS}} & \verb|double| & 0.3 & DDD v1.0.0 & Attenuation that the cable connected to the RCU adds to the signal path. This is the already applied value, relative to other antennas in the antenna field and rounded to 0.25 dB. The remaining correction is in the  \texttt{DIPOLE\_CALIBRATION\_GAIN\_CURVE}. \\
+    \small \textit{\texttt{CABLE\_LOSS}} & \verb|double| & 0.3 & DDD v1.0.0 & Attenuation that the cable connected to the RCU adds to the signal path. This is the already applied value, relative to other antennas in the antenna field and rounded to integer dB and with an overall offset of 10 dB. The remaining correction is in the  \texttt{DIPOLE\_CALIBRATION\_GAIN\_CURVE}. \\
     \small \textit{\texttt{CABLE\_LOSS\_UNIT}} & \verb|string| & dB & DDD v1.0.0 & Physical unit associated with \verb|CABLE_LOSS|. \\
     %\small \textit{\texttt{DIPOLE\_CALIBRATION\_DELAY}} & \verb|double| & DDD v1.0.0 & Remaining delay to be applied to calibrate dipole up to station level.\\
     %\small \textit{\texttt{DIPOLE\_CALIBRATION\_DELAY\_UNIT}} & \verb|string| & DDD v1.0.0 & Physical unit associated with \small{\verb|DIPOLE_CALIBRATION_DELAY|}. \\ 
@@ -855,7 +855,7 @@ Currently, no AncillaryData is collected, but this may change in the future.
 
 The general data size calculation for TBuf data is:
 
-Number of stations x number of antennas per station x Duration (s) x (200000000) samples per second x 8 Bytes per sample
+Number of stations x number of antennas per station x Duration (s) x (200000000) samples per second x 2 Bytes per sample
 
 We neglect the metadata as it is small in comparison.
 
@@ -1040,6 +1040,7 @@ enhancements to reflect new insights and address noted short-comings.
   \tablelasttail{\hline}
   %% Table contents
   \begin{supertabular}{lllp{9.5cm}}
+    1.01.02 & 2026-11-04 & 4.4 & Updated description of \texttt{CABLE\_ATTENUATION} \\
     1.01.0 & 2026-10-09 & 4.4 & \texttt{TILE\_ANTENNA\_POSITION\_OFFSET} changed from bool to float \\
     1.0.0 & 2026-10-09 & Some minor fixes \\
     0.05.00 & 2026-10-07 & 4.1, 4.2 &  Updated Common LOFAR attributes to version 2.0. This removed all \texttt{*PID} and \texttt{PROJECT\_PI} keywords. Moved GROUPTYPE of Root to specific attributes for this DDD. Removed \texttt{R<part>} from filename. \\
