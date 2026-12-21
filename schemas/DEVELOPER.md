@@ -10,9 +10,9 @@
 
 ### Example usage
 
-    ajv compile -s <source> [-r <requirement>] -spec=draft2020 --validate-formats=false
+    ajv compile -c ./ajv-lofar-keywords.js -s <source> [-r <requirement>] --spec=draft2020 --validate-formats=false
 
-Every `$ref` in your `<source>` needs to be specified as `<requirement>`, because AJV will not resolve by itself. Since AJV cannot validate formats like `date-time`, it is best to disable validation of `format` fields.
+Every `$ref` in your `<source>` needs to be specified as `<requirement>`, because AJV will not resolve by itself. Since AJV cannot validate formats like `date-time`, it is best to disable validation of `format` fields. The `-c ./ajv-lofar-keywords.js` option declares the LOFAR annotation keywords (`x-table`, `x-location`, ...; see `README.md`); without it, AJV's strict mode rejects them. When you introduce a new `x-` keyword, add it to that file.
 
 ## [JSON Schema](https://github.com/sourcemeta/jsonschema)
 

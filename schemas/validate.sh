@@ -11,7 +11,7 @@ for file in $FILES
 do
   # Extract $ref dependencies, they need to be specified as requirements for ajv
   REQUIRES=$(sed -n 's,^[[:space:]]*"\$ref\":[[:space:]]*"\([^"]*\)".*$,\1,p' "$file")
-  COMMAND="ajv compile -s $file"
+  COMMAND="ajv compile -c ./ajv-lofar-keywords.js -s $file"
   for req in $REQUIRES
   do
     COMMAND="$COMMAND -r $req"

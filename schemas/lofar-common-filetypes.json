@@ -2,59 +2,71 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "schemas/lofar-common-filetypes.json",
   "title": "LOFAR Common File Types",
-  "description": "LOFAR common file types",
-  "type": "object",
-  "properties": {
-    "filetype": {
-      "type": "string",
-      "oneOf": [
-        {
-          "title": "UV Vis",
-          "description": "LOFAR visibility file w/correlation UV information.",
-          "const": "uv"
-        },
-        {
-          "title": "Sky cube",
-          "description": "LOFAR Image cube w/RA, Dec, frequency and polarization.",
-          "const": "sky"
-        },
-        {
-          "title": "RM cube",
-          "description": "Rotation Measure Synthesis Cube w/ axes of RA, Dec, Faraday Depth, polarization.",
-          "const": "rm"
-        },
-        {
-          "title": "Near-field image",
-          "description": "Near Field Sky Image w/ axes of position on the sky (x, y, z), frequency time, polarization.",
-          "const": "nfi"
-        },
-        {
-          "title": "Dynamic Spectra",
-          "description": "Dynamic Spectra w/ axes of time, frequency, polarization.",
-          "const": "dynspec"
-        },
-        {
-          "title": "Beamformed data",
-          "description": "Beam-Formed file w/ time series data with axes of frequency vs time.",
-          "const": "bf"
-        },
-        {
-          "title": "TBB dump",
-          "description": "TBB dump file, raw time-series: (1) raw voltage mode: voltage vs time (baseband data) (2) subband mode: complex voltage vs time for selected frequency channels.",
-          "const": "tbb"
-        },
-        {
-          "title": "Instrument Model",
-          "description": "Parameters describing gain and other instrument characteristics for calibration.",
-          "const": "inst"
-        },
-        {
-          "title": "Sky Model",
-          "description": "List of sources, either point sources or shapelets.",
-          "const": "lsm"
-        }
-      ]
-    }
+  "description": "Standard LOFAR data products and the corresponding file type attribute value",
+  "x-table": {
+    "kind": "enum",
+    "placement": "ht",
+    "colspec": "|lrp{9cm}|",
+    "columns": [
+      { "key": "title", "header": "\\textbf{FileType}" },
+      { "key": "const", "header": "\\textbf{Value}", "format": "value" },
+      { "key": "description", "header": "\\textbf{Description}" }
+    ],
+    "short-caption": "Overview of standard LOFAR data products",
+    "caption": "Overview of standard LOFAR data products and the corresponding file type attribute value.",
+    "label": "tab:file-type"
   },
-  "additionalProperties": false
+  "type": "string",
+  "oneOf": [
+    {
+      "title": "UV Vis",
+      "description": "LOFAR visibility file w/correlation UV information.",
+      "const": "uv"
+    },
+    {
+      "title": "Sky cube",
+      "description": "LOFAR Image cube w/RA, Dec, frequency and polarization",
+      "const": "sky"
+    },
+    {
+      "title": "RM cube",
+      "description": "Rotation Measure Synthesis Cube w/ axes of RA, Dec, Faraday Depth, polarization.",
+      "const": "rm"
+    },
+    {
+      "title": "Near-field image",
+      "description": "Near Field Sky Image w/ axes of position on the sky (x, y, z), frequency time, polarization.",
+      "const": "nfi"
+    },
+    {
+      "title": "Dynamic Spectra",
+      "description": "Dynamic Spectra w/ axes of time, frequency, polarization.",
+      "const": "dynspec"
+    },
+    {
+      "title": "Beamformed data",
+      "description": "Beam-Formed file w/ time series data with axes of frequency vs time.",
+      "const": "bf"
+    },
+    {
+      "title": "TBB dump",
+      "description": "Transient Buffer dump file (LOFAR2) or TBB dump file (LOFAR1), raw time-series: (1) raw voltage mode: voltage vs time (baseband data) (2) subband mode (only LOFAR1): complex voltage vs time for selected frequency channels.",
+      "const": "tbb"
+    },
+    {
+      "title": "Instrument Model",
+      "description": "Parameters describing gain and other instrument characteristics for calibration.",
+      "const": "inst"
+    },
+    {
+      "title": "Sky Model",
+      "description": "List of sources, either point sources or shapelets.",
+      "const": "lsm"
+    },
+    {
+      "title": "Pulsar Folded Data",
+      "description": "time/freq/phase data cube from the Pulsar Folding pipeline (one or optionally two files).",
+      "const": "psrfld"
+    }
+  ]
 }

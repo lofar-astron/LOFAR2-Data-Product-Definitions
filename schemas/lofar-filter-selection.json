@@ -2,47 +2,28 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "schemas/lofar-filter-selection.json",
   "title": "LOFAR Filter Selection",
-  "description": "LOFAR frequency filter bands (MHz)",
-  "type": "object",
-  "properties": {
-    "filter_selection": {
-      "description": "Filter band (MHz)",
-      "type": "string",
-      "oneOf": [
-        {
-          "description": "LBA filter 10-70 MHz",
-          "const": "LBA_10_70"
-        },
-        {
-          "description": "LBA filter 30-70 MHz",
-          "const": "LBA_30_70"
-        },
-        {
-          "description": "LBA filter 10-90 MHz",
-          "const": "LBA_10_90"
-        },
-        {
-          "description": "LBA filter 30-90 MHz",
-          "const": "LBA_30_90"
-        },
-        {
-          "description": "HBA filter 110-190 MHz",
-          "const": "HBA_110_190"
-        },
-        {
-          "description": "HBA filter 110-170 MHz",
-          "const": "HBA_110_170"
-        },
-        {
-          "description": "HBA filter 170-230 MHz",
-          "const": "HBA_170_230"
-        },
-        {
-          "description": "HBA filter 210-250 MHz",
-          "const": "HBA_210_250"
-        }
-      ]
-    }
+  "description": "LOFAR frequency filter bands (MHz). Use 'NULL' if multiple bands are used in the file.",
+  "x-table": {
+    "kind": "enum",
+    "placement": "ht",
+    "colspec": "|cr|",
+    "columns": [
+      { "key": "x-band", "header": "Filter-band, [MHz]" },
+      { "key": "const", "header": "Attribute value", "format": "value" }
+    ],
+    "caption": "Overview of filter-band selections and corresponding attribute values. If multiple bands are used in the file, use value 'NULL', for example in DDD-001.",
+    "label": "tab:filter-selection"
   },
-  "additionalProperties": false
+  "type": "string",
+  "oneOf": [
+    { "description": "LBA filter 10-70 MHz", "x-band": "10 -- 70", "const": "LBA_10_70" },
+    { "description": "LBA filter 30-70 MHz", "x-band": "30 -- 70", "const": "LBA_30_70" },
+    { "description": "LBA filter 10-90 MHz", "x-band": "10 -- 90", "const": "LBA_10_90" },
+    { "description": "LBA filter 30-90 MHz", "x-band": "30 -- 90", "const": "LBA_30_90" },
+    { "description": "HBA filter 110-170 MHz", "x-band": "110 -- 170", "const": "HBA_110_170" },
+    { "description": "HBA filter 110-190 MHz", "x-band": "110 -- 190", "const": "HBA_110_190" },
+    { "description": "HBA filter 170-230 MHz", "x-band": "170 -- 230", "const": "HBA_170_230" },
+    { "description": "HBA filter 210-250 MHz", "x-band": "210 -- 250", "const": "HBA_210_250" },
+    { "description": "Multiple filter bands", "x-band": "Multiple", "const": "NULL" }
+  ]
 }

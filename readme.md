@@ -16,12 +16,10 @@ You can add figures in the figures directory. Please ensure a unique name to not
 To include other documents, please create a folder LOFAR2-DDD-XXX-includes. They can be included with \input includes/filename 
 This works without .tex in the filename.
 
-The tables containing the metadata should be saved as JSON so they can be used for development. An example is available in includes/test-json-input.json and test-json-table.tex and rendered with json-table-test.tex . To use these in your document, store the relevant table.tex and input.json in the include directory for your document, e.g. LOFAR2-DDD-XXX-includes and then include the table in the tex document "\input LOFAR2-DDD-XXX-includes/table-filename". Change \myJSONdata to a unique, relevant descriptor in the table.tex file. 
-Ongoing issues:
-- The JSON data currently is not actual JSON as is doesn't have a key
-- Help page for the package: 
-- Underscores should be escaped. This is set by \JSONParseSet{escape={all}}. This also escapes other characters, see help page.https://ctan.math.illinois.edu/macros/latex/contrib/jsonparse/jsonparse-doc.pdf
-- The common_tables should still be converted to this format but include the table file should work both before and after the conversion
+#### Tables generated from JSON Schemas
+The tables that formally describe a data product are being moved to JSON Schemas in the `schemas` directory, which are the single source of truth: the tables in the documents are generated from them, and the same schemas are used to validate actual data products (`tools/validate_ddd.py`, for HDF5 files and Measurement Sets). So far this covers the Common LOFAR Attributes 2.0 and the antenna set, filter selection and file type tables (`common_tables/lofar_common_metadata_2_0.tex`). See `schemas/README.md` for the conventions and for how to add or change an attribute. Do not edit the generated tables; edit the schema instead.
+
+The tables are typeset at compile time by `lofarschema.sty` (with `lofarschema.lua`), which requires **LuaLaTeX**. On Overleaf, set Menu -> Compiler -> LuaLaTeX; locally, `latexmk` picks up the `latexmkrc` in this repository. A document that inputs a generated table needs `\usepackage{lofarschema}` in its preamble.
 
 
 

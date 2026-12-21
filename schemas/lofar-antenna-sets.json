@@ -2,74 +2,61 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "schemas/lofar-antenna-sets.json",
   "title": "LOFAR Antenna Sets",
-  "description": "LOFAR Antenna set specification",
-  "type": "object",
-  "properties": {
-    "antenna_set": {
+  "description": "LOFAR antenna set specification, as allowed in the Common LOFAR Attributes: one of the full antenna set names, or 'NULL' if multiple antenna sets are used. The short names in $defs/short_names may only be used inside an appropriate data structure, not in the Common LOFAR Attributes.",
+  "x-table": {
+    "kind": "enum",
+    "placement": "ht",
+    "colspec": "|llp{9cm}|",
+    "columns": [
+      { "key": "const", "header": "\\textsc{Antenna set}", "format": "value" },
+      { "key": "x-lofar-version", "header": "\\textsc{LOFAR version}" },
+      { "key": "description", "header": "\\textsc{Description}" }
+    ],
+    "sections": [
+      { "ref": "#/$defs/full_names" },
+      {
+        "ref": "#/$defs/short_names",
+        "x-latex-heading": "Alternative short names & \\, & For use of data per antenna field, for example with transient buffer time-series data. It requires knowledge of the antenna field to know which antennas this refers to. This is for example given by a \\texttt{`ANTENNA\\_FIELD\\_TYPE'} keyword."
+      }
+    ],
+    "x-latex-note": "\\multicolumn{3}{p{16cm}}{Note: {\\small some antenna sets applied to the original LOFAR (1) data. Others to the 2025 upgrade to LOFAR 2.0 (2) and some are used for both. The short names can be used inside an appropriate data structure, but not in the common LOFAR attributes.}}",
+    "caption": "Overview of antenna set configurations",
+    "label": "tab:antenna-set"
+  },
+  "type": "string",
+  "anyOf": [
+    { "$ref": "#/$defs/full_names" },
+    { "const": "NULL" }
+  ],
+  "$defs": {
+    "full_names": {
       "type": "string",
       "oneOf": [
-        {
-          "description": "All 96 LBA antennas",
-          "const": "LBA_ALL"
-        },
-        {
-          "description": "48 antennas of the INNER LBA configuration",
-          "const": "LBA_INNER"
-        },
-        {
-          "description": "48 antennas of the OUTER LBA configuration",
-          "const": "LBA_OUTER"
-        },
-        {
-          "description": "Intersection of INNER-SPARSE configurations",
-          "const": "LBA_SPARSE_EVEN"
-        },
-        {
-          "description": "Intersection of OUTER-SPARSE configurations",
-          "const": "LBA_SPARSE_ODD"
-        },
-        {
-          "description": "X component, ALL LBA antennas",
-          "const": "LBA_X"
-        },
-        {
-          "description": "Y component, ALL LBA antennas",
-          "const": "LBA_Y"
-        },
-        {
-          "description": "HBA antennas 0-23 in Core stations, and all HBA’s in the other stations",
-          "const": "HBA_ZERO"
-        },
-        {
-          "description": "HBA antennas 24-47 in Core stations, and all HBA’s in the other stations",
-          "const": "HBA_ONE"
-        },
-        {
-          "description": "Both HBA antenna (sub)fields in the Core stations, which set up an identical beam/pointing on each of those (sub)fields. On CEP, those (sub)fields are treated as seperate stations. On non-core stations, the whole HBA field is used and one beam is made.",
-          "const": "HBA_DUAL"
-        },
-        {
-          "description": "ALL HBA antennas in ALL stations types",
-          "const": "HBA_JOINED"
-        },
-        {
-          "description": "Similar to HBA ZERO, but with the inner half of the HBA antennas in use.",
-          "const": "HBA_ZERO_INNER"
-        },
-        {
-          "description": "Similar to HBA ONE, but with the inner half of the HBA antennas in use.",
-          "const": "HBA_ONE_INNER"
-        },
-        {
-          "description": "Similar to HBA DUAL, but with the inner half of the HBA antennas in use.",
-          "const": "HBA_DUAL_INNER"
-        },
-        {
-          "description": "Similar to HBA JOINED, but with the inner half of the HBA antennas in use.",
-          "const": "HBA_JOINED_INNER"
-        }
+        { "const": "LBA_ALL", "x-lofar-version": "2", "description": "All 96 LBA antennas." },
+        { "const": "LBA_INNER", "x-lofar-version": "1", "description": "48 antennas of the INNER LBA configuration.", "x-latex-description": "48 antennas of the \\texttt{INNER} LBA configuration." },
+        { "const": "LBA_OUTER", "x-lofar-version": "1", "description": "48 antennas of the OUTER LBA configuration.", "x-latex-description": "48 antennas of the \\texttt{OUTER} LBA configuration." },
+        { "const": "LBA_SPARSE_EVEN", "x-lofar-version": "1", "description": "Intersection of INNER-SPARSE configurations.", "x-latex-description": "Intersection of \\texttt{INNER-SPARSE} configurations." },
+        { "const": "LBA_SPARSE_ODD", "x-lofar-version": "1", "description": "Intersection of OUTER-SPARSE configurations.", "x-latex-description": "Intersection of \\texttt{OUTER-SPARSE} configurations." },
+        { "const": "LBA_X", "x-lofar-version": "1", "description": "X component, ALL LBA antennas." },
+        { "const": "LBA_Y", "x-lofar-version": "1", "description": "Y component, ALL LBA antennas." },
+        { "const": "HBA_ZERO", "x-lofar-version": "1 and 2", "description": "HBA antennas 0-23 in Core stations, and all HBA's in the other stations." },
+        { "const": "HBA_ONE", "x-lofar-version": "1 and 2", "description": "HBA antennas 24-47 in Core stations, and all HBA's in the other stations." },
+        { "const": "HBA_DUAL", "x-lofar-version": "1 and 2", "description": "Both HBA antenna (sub)fields in the Core stations, which set up an identical beam/pointing on each of those (sub)fields. On CEP, those (sub)fields are treated as seperate stations. On non-core stations, the whole HBA field is used and one beam is made." },
+        { "const": "HBA_JOINED", "x-lofar-version": "1", "description": "ALL HBA antennas in ALL stations types.", "x-latex-description": "\\textsc{all} HBA antennas in \\textsc{all} stations types." },
+        { "const": "HBA_ZERO_INNER", "x-lofar-version": "1 and 2", "description": "Similar to HBA_ZERO, but with the inner half of the HBA antennas in use." },
+        { "const": "HBA_ONE_INNER", "x-lofar-version": "1 and 2", "description": "Similar to HBA_ONE, but with the inner half of the HBA antennas in use." },
+        { "const": "HBA_DUAL_INNER", "x-lofar-version": "1 and 2", "description": "Similar to HBA_DUAL, but with the inner half of the HBA antennas in use" },
+        { "const": "HBA_JOINED_INNER", "x-lofar-version": "1", "description": "Similar to HBA_JOINED, but with the inner half of the HBA antennas in use." }
+      ]
+    },
+    "short_names": {
+      "type": "string",
+      "oneOf": [
+        { "const": "ALL", "x-lofar-version": "2", "description": "For use of data per antenna field, for example with transient buffer time-series data. Short name for 'HBA_DUAL', 'HBA_ZERO', 'HBA_ONE' or 'LBA_ALL'", "x-latex-description": "For use of data per antenna field, for example with transient buffer time-series data. Short name for \\texttt{`HBA\\_DUAL'}, \\texttt{`HBA\\_ZERO'}, \\texttt{`HBA\\_ONE'} or \\texttt{`LBA\\_ALL'}" },
+        { "const": "INNER", "x-lofar-version": "2", "description": "For use of data per antenna field. Short name for 'HBA_DUAL_INNER', 'HBA_ZERO_INNER', 'HBA_ONE_INNER' or 'LBA_INNER'", "x-latex-description": "For use of data per antenna field. Short name for \\texttt{`HBA\\_DUAL\\_INNER'}, \\texttt{`HBA\\_ZERO\\_INNER'}, \\texttt{`HBA\\_ONE\\_INNER'} or \\texttt{`LBA\\_INNER'}" },
+        { "const": "OUTER", "x-lofar-version": "2", "description": "For use of data per antenna field. Short name for 'LBA_OUTER'", "x-latex-description": "For use of data per antenna field. Short name for \\texttt{`LBA\\_OUTER'}" },
+        { "const": "NULL", "x-lofar-version": "2", "description": "In case multiple antenna sets are used and they are specified at a lower level, for example in a transient buffer time-series file." }
       ]
     }
-  },
-  "additionalProperties": false
+  }
 }

@@ -2,154 +2,412 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "schemas/lofar-common-metadata.json",
   "title": "Common LOFAR Attributes",
-  "type": "object",
-  "required": [],
-  "properties": {
-    "grouptype": {
-      "description": "LOFAR Group type",
-      "type": "string",
-      "const": "Root"
-    },
-    "filename": {
-      "description": "File name",
-      "type": "string"
-    },
-    "filedate": {
-      "description": "File creation date",
-      "type": "string"
-    },
-    "filetype": {
-      "description": "Standard LOFAR data products and the corresponding file type ",
-      "$ref": "lofar-common-filetypes.json"
-    },
-    "telescope": {
-      "description": "Name of the telescope",
-      "type": "string",
-      "const": "LOFAR"
-    },
-    "project_id": {
-      "description": "Project unique identifier",
-      "type": "string"
-    },
-    "project_title": {
-      "description": "Title of the project",
-      "type": "string"
-    },
-    "project_pi": {
-      "description": "Name of the Principal Investigator",
-      "type": "string"
-    },
-    "project_co_i": {
-      "description": "Name(s) of the of Co-Investigator(s)",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "project_contact": {
-      "description": "Project contact details",
-      "type": "string"
-    },
-    "observation_id": {
-      "description": "Observation unique identifier",
-      "type": "string"
-    },
-    "observation_start_utc": {
-      "description": "Observation start time in UTC",
-      "type": "string",
-      "format": "date-time"
-    },
-    "observation_start_mjd": {
-      "description": "Observation start time in Modified Julian Date (MJD)",
-      "type": "number"
-    },
-    "observation_end_utc": {
-      "description": "Observation end time in UTC",
-      "type": "string",
-      "format": "date-time"
-    },
-    "observation_end_mjd": {
-      "description": "Observation end time in Modified Julian Date (MJD)",
-      "type": "number"
-    },
-    "observation_nof_stations": {
-      "description": "Number of stations used during the observation",
-      "type": "integer"
-    },
-    "observation_stations_list": {
-      "description": "List of stations used during the observation",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "observation_frequency_min": {
-      "description": "Observation minimum frequency",
-      "type": "number"
-    },
-    "observation_frequency_center": {
-      "description": "Observation center frequency (weighted)",
-      "type": "number"
-    },
-    "observation_frequency_max": {
-      "description": "Observation maximum frequency",
-      "type": "number"
-    },
-    "observation_frequency_unit": {
-      "description": "Frequency unit",
-      "const": "MHz"
-    },
-    "observation_nof_bits_per_sample": {
-      "description": "Number of bits per sample in the incoming data stream from the stations to CEP",
-      "type": "integer"
-    },
-    "clock_frequency": {
-      "description": "Clock frequency (160MHz or 200MHz)",
-      "enum": [ 160, 200 ]
-    },
-    "clock_frequency_unit": {
-      "description": "Frequency unit",
-      "const": "MHz"
-    },
-    "antenna_set": {
-      "description": "Antenna set specification",
-      "$ref": "lofar-antenna-sets.json"
-    },
-    "filter_selection": {
-      "description": "Filter band (MHz)",
-      "$ref": "lofar-filter-selection.json"
-    },
-    "targets": {
-      "description": "List of observation targets/sources",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "system_version": {
-      "description": "Processing system name/version",
-      "type": "string"
-    },
-    "pipeline_name": {
-      "description": "Pipeline processing name",
-      "type": "string"
-    },
-    "pipeline_version": {
-      "description": "Pipeline processing version",
-      "type": "string"
-    },
-    "doc_name": {
-      "description": "Interface Control Document name",
-      "type": "string"
-    },
-    "doc_version": {
-      "description": "Interface Control Document version/issue number",
-      "type": "string"
-    },
-    "notes": {
-      "description": "Notes or comments",
-      "type": "string"
-    }
+  "description": "Common LOFAR Attributes (CLA) version 2.0. Property names are the logical attribute names; x-location gives where each attribute is stored in a container format (default for HDF5: an attribute with the same name on the root group).",
+  "x-cla-version": "2.0",
+  "x-table": {
+    "kind": "attributes",
+    "caption": "Common LOFAR Attributes (CLA) version 2.0.",
+    "label": "tab:lofar common metadata"
   },
-  "additionalProperties": false
+  "type": "object",
+  "required": [
+    "FILENAME",
+    "FILEDATE",
+    "FILETYPE",
+    "TELESCOPE",
+    "TELESCOPE_VERSION",
+    "PROJECT_ID",
+    "PROJECT_TITLE",
+    "OBSERVATION_ID",
+    "OBSERVATION_START_UTC",
+    "OBSERVATION_END_UTC",
+    "OBSERVATION_NOF_STATIONS",
+    "OBSERVATION_STATIONS_LIST",
+    "OBSERVATION_FREQUENCY_MIN",
+    "OBSERVATION_FREQUENCY_CENTER",
+    "OBSERVATION_FREQUENCY_MAX",
+    "OBSERVATION_FREQUENCY_UNIT",
+    "DOC_NAME",
+    "DOC_VERSION",
+    "NOTES"
+  ],
+  "properties": {
+    "GROUPTYPE": {
+      "description": "LOFAR Group type",
+      "x-latex-description": "\\texttt{LOFAR} Group type",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "Root"
+      ],
+      "deprecated": true
+    },
+    "FILENAME": {
+      "description": "File name",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_FILENAME"
+      }
+    },
+    "FILEDATE": {
+      "description": "File creation date",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_FILEDATE"
+      }
+    },
+    "FILETYPE": {
+      "description": "File type",
+      "x-latex-description": "File type (see Table~\\ref{tab:file-type})",
+      "x-ddd-type": "string",
+      "type": "string",
+      "$ref": "lofar-common-filetypes.json",
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_FILETYPE"
+      }
+    },
+    "TELESCOPE": {
+      "description": "Name of the telescope",
+      "x-ddd-type": "string",
+      "type": "string",
+      "const": "LOFAR",
+      "examples": [
+        "LOFAR"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/TELESCOPE_NAME"
+      }
+    },
+    "TELESCOPE_VERSION": {
+      "description": "Version of the telescope",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "2.0"
+      ],
+      "x-since": "2.0",
+      "x-location": {
+        "ms": "LOFAR_VERSION"
+      },
+      "$comment": "The LaTeX table said 'Name of the telescope' here, a copy-paste error."
+    },
+    "PROJECT_ID": {
+      "description": "Project unique identifier",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "LC2_003"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_PROJECT"
+      }
+    },
+    "PROJECT_TITLE": {
+      "description": "Title of the project",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "Pulsar Timing"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_PROJECT_TITLE"
+      }
+    },
+    "PROJECT_PI": {
+      "description": "Name of Principal Investigator",
+      "x-ddd-type": "string",
+      "type": "string",
+      "deprecated": true
+    },
+    "OBSERVATION_ID": {
+      "description": "Observation unique identifier (may be a list)",
+      "x-ddd-type": "string",
+      "type": [
+        "string",
+        "array"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_OBSERVATION_ID"
+      }
+    },
+    "PIPELINE_RUN_ID": {
+      "description": "Pipeline run unique identifier",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-since": "2.0",
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_PIPELINE_ID"
+      },
+      "$comment": "MS location still TBC in DDD-007."
+    },
+    "OBSERVATION_START_UTC": {
+      "description": "(First) Observation start (UTC)",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-location": {
+        "ms": {
+          "path": "::OBSERVATION/LOFAR_OBSERVATION_START",
+          "derive": "mjd_seconds_to_utc"
+        }
+      }
+    },
+    "OBSERVATION_START_MJD": {
+      "description": "Observation start date (MJD)",
+      "x-ddd-type": "double",
+      "type": "number",
+      "deprecated": true
+    },
+    "OBSERVATION_END_UTC": {
+      "description": "(Last) Observation end (UTC)",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-location": {
+        "ms": {
+          "path": "::OBSERVATION/LOFAR_OBSERVATION_END",
+          "derive": "mjd_seconds_to_utc"
+        }
+      }
+    },
+    "OBSERVATION_END_MJD": {
+      "description": "Observation end date (MJD)",
+      "x-ddd-type": "double",
+      "type": "number",
+      "deprecated": true
+    },
+    "OBSERVATION_NOF_STATIONS": {
+      "description": "nof. stations used during the observation",
+      "x-ddd-type": "unsigned",
+      "type": "integer",
+      "minimum": 0,
+      "examples": [
+        50
+      ],
+      "x-location": {
+        "ms": {
+          "path": "::LOFAR_STATION",
+          "derive": "nrows"
+        }
+      }
+    },
+    "OBSERVATION_STATIONS_LIST": {
+      "description": "List of stations used during the observation",
+      "x-ddd-type": "array<string,1>",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "examples": [
+        [
+          "CS032",
+          "CS302"
+        ]
+      ],
+      "x-location": {
+        "ms": "::LOFAR_STATION/NAME"
+      }
+    },
+    "OBSERVATION_FREQUENCY_MIN": {
+      "description": "Observation minimum frequency",
+      "x-ddd-type": "double",
+      "type": "number",
+      "examples": [
+        180
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_OBSERVATION_FREQUENCY_MIN"
+      }
+    },
+    "OBSERVATION_FREQUENCY_CENTER": {
+      "description": "Observation center frequency (weighted)",
+      "x-ddd-type": "double",
+      "type": "number",
+      "examples": [
+        190
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_OBSERVATION_FREQUENCY_CENTER"
+      }
+    },
+    "OBSERVATION_FREQUENCY_MAX": {
+      "description": "Observation maximum frequency",
+      "x-ddd-type": "double",
+      "type": "number",
+      "examples": [
+        200
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_OBSERVATION_FREQUENCY_MAX"
+      }
+    },
+    "OBSERVATION_FREQUENCY_UNIT": {
+      "description": "",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "MHz"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/FREQUENCY_UNIT"
+      }
+    },
+    "OBSERVATION_NOF_BITS_PER_SAMPLE": {
+      "description": "Number of bits per sample in the incoming data stream from the stations to CEP",
+      "x-ddd-type": "int",
+      "type": "integer",
+      "examples": [
+        8
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_NOF_BITS_PER_SAMPLE"
+      }
+    },
+    "CLOCK_FREQUENCY": {
+      "description": "Clock frequency (160 MHz or 200 MHz).",
+      "x-latex-description": "Clock frequency ($160\\,\\mathrm{MHz}$ or $200\\,\\mathrm{MHz}$).",
+      "x-ddd-type": "double",
+      "type": "number",
+      "examples": [
+        200
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_CLOCK_FREQUENCY"
+      }
+    },
+    "CLOCK_FREQUENCY_UNIT": {
+      "description": "",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "MHz"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_CLOCK_FREQUENCY_UNIT"
+      }
+    },
+    "ANTENNA_SET": {
+      "description": "Antenna set specification. If multiple antenna sets are used, set value to NULL",
+      "x-latex-description": "Antenna set specification (see Table~\\ref{tab:antenna-set}). If multiple antenna sets are used, set value to NULL",
+      "x-ddd-type": "string",
+      "type": "string",
+      "$ref": "lofar-antenna-sets.json",
+      "examples": [
+        "HBA_DUAL"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_ANTENNA_SET"
+      }
+    },
+    "FILTER_SELECTION": {
+      "description": "Filter selection.",
+      "x-latex-description": "Filter selection (see Table~\\ref{tab:filter-selection}).",
+      "x-ddd-type": "string",
+      "type": "string",
+      "$ref": "lofar-filter-selection.json",
+      "examples": [
+        "HBA_110_190"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_FILTER_SELECTION"
+      }
+    },
+    "TARGETS": {
+      "description": "List of observation targets/sources",
+      "x-ddd-type": "array<string,1>",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "examples": [
+        [
+          "M99",
+          "M100"
+        ]
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_TARGET"
+      }
+    },
+    "SYSTEM_NAME": {
+      "description": "Processing system name",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "COBALT"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/SYSTEM_NAME"
+      }
+    },
+    "SYSTEM_VERSION": {
+      "description": "Processing system version",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "2.5.3"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_SYSTEM_VERSION"
+      }
+    },
+    "PIPELINE_NAME": {
+      "description": "Pipeline processing name",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "LINC"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_PIPELINE_NAME"
+      }
+    },
+    "PIPELINE_VERSION": {
+      "description": "Pipeline processing version",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "1.4.7"
+      ],
+      "x-location": {
+        "ms": "::OBSERVATION/LOFAR_PIPELINE_VERSION"
+      }
+    },
+    "DOC_NAME": {
+      "description": "Interface Control Document name, where XXX is the number for this document",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "LOFAR2-DDD-XXX"
+      ],
+      "x-location": {
+        "ms": "DOC_NAME"
+      }
+    },
+    "DOC_VERSION": {
+      "description": "Interface Control Document version/issue number",
+      "x-ddd-type": "string",
+      "type": "string",
+      "examples": [
+        "1.0"
+      ],
+      "x-location": {
+        "ms": "DOC_VERSION"
+      }
+    },
+    "NOTES": {
+      "description": "Notes or comments",
+      "x-ddd-type": "string",
+      "type": "string",
+      "x-location": {
+        "ms": {
+          "path": "::OBSERVATION/LOG",
+          "derive": "join_lines"
+        }
+      }
+    }
+  }
 }

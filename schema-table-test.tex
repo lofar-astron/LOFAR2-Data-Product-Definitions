@@ -1,0 +1,17 @@
+%% Test document for lofarschema: renders every table generated from the
+%% JSON Schemas in schemas/. Compile with: lualatex schema-table-test
+\documentclass[a4paper,10pt]{scrartcl}
+\usepackage{a4wide,float,hyperref}
+\usepackage{lofarschema}
+\newcommand{\svnInfo}{\relax}
+
+\begin{document}
+\section*{Tables generated from JSON Schemas}
+
+\input common_tables/lofar_common_metadata_2_0
+
+\clearpage
+\noindent References: Table~\ref{tab:lofar common metadata},
+Table~\ref{tab:antenna-set}, Table~\ref{tab:filter-selection},
+Table~\ref{tab:file-type}.
+\end{document}

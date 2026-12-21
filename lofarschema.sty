@@ -1,0 +1,29 @@
+%% lofarschema.sty
+%%
+%% Typeset tables generated from the LOFAR JSON Schemas in schemas/.
+%% Requires LuaLaTeX. The rendering is done by lofarschema.lua.
+%%
+%% Usage:
+%%   \usepackage{lofarschema}
+%%   \schemaTable{schemas/lofar-common-metadata.json}
+%%   \schemaTable[H]{schemas/lofar-antenna-sets.json}   % override placement
+%%
+%% Caption, label, column layout and placement default to the schema's
+%% "x-table" annotation; see schemas/README.md.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lofarschema}[2026/12/21 v0.1 LOFAR JSON Schema tables]
+
+\RequirePackage{iftex}
+\ifluatex\else
+  \PackageError{lofarschema}{This package requires LuaLaTeX}%
+    {Compile this document with lualatex (on Overleaf: Menu -> Compiler -> LuaLaTeX).}
+\fi
+
+\directlua{lofarschema = dofile(kpse.find_file("lofarschema.lua") or "lofarschema.lua")}
+
+\newcommand{\schemaTable}[2][]{%
+  \directlua{lofarschema.print_table("\luaescapestring{#2}", "\luaescapestring{#1}")}%
+}
+
+\endinput
