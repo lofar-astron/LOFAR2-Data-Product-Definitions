@@ -1,8 +1,14 @@
 \documentclass[a4paper,10pt,bibtotoc]{scrartcl}
-\usepackage{a4wide,usg}
+\usepackage{a4wide,lofar2-ddd}
+\usepackage{listings}
 
-%% Do NOT remove: required to extract SVN information
-\svnInfo $Id$
+\lstset{
+  basicstyle=\footnotesize\ttfamily,
+  stringstyle=\footnotesize\ttfamily,
+  linewidth=.9\linewidth,
+  xleftmargin=.02\linewidth,
+  captionpos=b
+}
 
 %% Adjust page footer
 \fancyfoot[LE,LO]{LOFAR-USG-ICD-003: Beam-Formed Data}
@@ -14,8 +20,8 @@
 {\normalsize VERSION 2.5} \\
 \author{A.~Alexov, K.~Anderson, L.~B\"ahren, J.-M. Grie{\ss}meier, J.W.T.~Hessels, \\
 J.S.~Masters, B.W.~Stappers, J.J.D.~Mol}
-{\normalsize SVN Repository Revision: \svnInfoMaxRevision}}
-\date{\small{SVN Date: \svnInfoMaxToday}}
+}
+\date{\small{\today}}
 \maketitle
 
 \tableofcontents
