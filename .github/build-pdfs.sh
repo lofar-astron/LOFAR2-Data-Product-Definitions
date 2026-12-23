@@ -47,7 +47,7 @@ for tex in LOFAR2-DDD-$number-*.tex; do
     echo "::error file=$tex::The PDF has no Git revision"
     status=1
   elif [[ -n $release ]] && ! grep -qF "Package gitversion Info: Release $release on input" "$log"; then
-    echo "::error file=$tex::The title page does not say 'Release $release'"
+    echo "::error file=$tex::The document does not say 'Release $release' (see \\gitStatus in gitversion.sty)"
     status=1
   elif ((errors)); then
     echo "::warning file=$tex::PDF built with $errors LaTeX error(s), see the log"

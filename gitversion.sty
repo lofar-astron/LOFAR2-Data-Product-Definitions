@@ -66,17 +66,17 @@
   \def\gitDescribe{not available}
   \def\gitDate{not available}
   \def\gitVersion{not available}
-  \def\gitStatus{Draft}
+  \def\gitversion@status{Draft}
 \else
   \ifx\gitDescribe\@empty
     \let\gitDescribe\gitRevision
-    \def\gitStatus{Draft, not released yet}
+    \def\gitversion@status{Draft, not released yet}
     \edef\gitversion@target{\gitversion@url/commit/\gitRevision}
   \else
-    \edef\gitStatus{Draft, after release \gitversion@release}
+    \edef\gitversion@status{Draft, after release \gitversion@release}
     \ifx\gitDescribe\gitversion@tag
       \ifx\gitversion@dirty\@empty
-        \edef\gitStatus{Release \gitversion@release}
+        \edef\gitversion@status{Release \gitversion@release}
       \fi
       \edef\gitversion@target{\gitversion@url/releases/tag/\gitversion@tag}
     \else
@@ -92,8 +92,11 @@
     \space(\gitDate)%
     \ifx\gitversion@dirty\@empty\else, with uncommitted changes\fi}
 \fi
-%% build-pdfs.sh looks for this line in the log
-\PackageInfo{gitversion}{\gitStatus}
+%% Also write the status to the log when it is typeset: build-pdfs.sh uses that to
+%% check that a release says so in the document itself.
+\DeclareRobustCommand{\gitStatus}{%
+  \PackageInfo{gitversion}{\gitversion@status}%
+  \gitversion@status}
 
 %% Open the file to which latexmkrc wrote the Git revision, only to have it
 %% recorded as an input file: latexmk then rebuilds the document when the
