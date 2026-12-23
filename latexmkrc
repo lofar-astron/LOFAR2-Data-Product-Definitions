@@ -23,7 +23,10 @@ $pdf_mode = 4;
             `git tag --list "DDD-*_v*" 2>$null`;
         for my $n (sort keys %numbers) {
             chomp(my $describe = `git describe --tags --match "DDD-${n}_v*" 2>$null`);
-            $ENV{"DDD_GIT_DESCRIBE_$n"} = $describe if $describe;
+            chomp(my $tag = `git describe --tags --abbrev=0 --match "DDD-${n}_v*" 2>$null`);
+            next unless $describe && $tag;
+            $ENV{"DDD_GIT_DESCRIBE_$n"} = $describe;
+            $ENV{"DDD_GIT_TAG_$n"} = $tag;
         }
         # Also write all this to a file in the .git directory. gitversion.sty
         # opens it, so that latexmk sees it as an input file and rebuilds the

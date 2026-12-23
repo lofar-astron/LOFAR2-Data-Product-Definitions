@@ -7,7 +7,11 @@
 %%   \usepackage{gitversion}
 %%   \gitVersion    \gitDescribe and \gitDate, e.g. "DDD-007_v1.00.00-9-gad4582d
 %%                  (2026-12-23)", followed by ", with uncommitted changes" if
-%%                  tracked files differ from that commit
+%%                  tracked files differ from that commit. Links to GitHub, if
+%%                  hyperref is loaded: to the release, or to the changes since
+%%   \gitStatus     "Release 1.00.00" if built from a release tag of this
+%%                  document, without uncommitted changes; else "Draft, after
+%%                  release 1.00.00" or "Draft, not released yet"
 %%   \gitDescribe   output of "git describe" for the release tags of this
 %%                  document: the last tag, the number of commits since then and
 %%                  the commit hash; only the tag if that commit itself is
@@ -19,13 +23,13 @@
 %% tables, schemas and figures. It comes from environment variables set in
 %% latexmkrc, and reading those takes LuaLaTeX: build with latexmk, not with a
 %% bare lualatex. If they are not set (e.g. on Overleaf), or with another
-%% engine, all macros typeset "not available".
+%% engine, \gitStatus is "Draft" and the others typeset "not available".
 %%
 %% The release tags of a document are those that start with DDD-NNN_v, where NNN
 %% is the document number in the file name (LOFAR2-DDD-NNN-...).
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{gitversion}[2026/12/23 v0.2 Git revision of a document]
+\ProvidesPackage{gitversion}[2026/12/23 v0.3 Git revision of a document]
 
 \RequirePackage{iftex}
 
@@ -44,6 +48,17 @@
 \edef\gitversion@file{\gitversion@env{DDD_GIT_FILE}}
 \edef\gitDescribe{\gitversion@env{DDD_GIT_DESCRIBE_\gitversion@number}}
 
+\edef\gitversion@tag{\gitversion@env{DDD_GIT_TAG_\gitversion@number}}
+
+%% The repository that \gitVersion links to
+\newcommand{\gitversion@url}{https://github.com/lofar-astron/LOFAR2-Data-Product-Definitions}
+
+%% Tag DDD-NNN_vX.YY.ZZ -> version X.YY.ZZ
+\ifluatex
+  \edef\gitversion@release{\directlua{
+    tex.sprint(-2, (string.gsub("\gitversion@tag", "^DDD[-][0-9]+_v", "")))}}
+\fi
+
 \ifx\gitRevision\@empty
   \PackageWarningNoLine{gitversion}{No Git revision available. Build with latexmk
     in a Git clone to include it}
@@ -51,13 +66,34 @@
   \def\gitDescribe{not available}
   \def\gitDate{not available}
   \def\gitVersion{not available}
+  \def\gitStatus{Draft}
 \else
   \ifx\gitDescribe\@empty
     \let\gitDescribe\gitRevision
+    \def\gitStatus{Draft, not released yet}
+    \edef\gitversion@target{\gitversion@url/commit/\gitRevision}
+  \else
+    \edef\gitStatus{Draft, after release \gitversion@release}
+    \ifx\gitDescribe\gitversion@tag
+      \ifx\gitversion@dirty\@empty
+        \edef\gitStatus{Release \gitversion@release}
+      \fi
+      \edef\gitversion@target{\gitversion@url/releases/tag/\gitversion@tag}
+    \else
+      \edef\gitversion@target{\gitversion@url/compare/\gitversion@tag...\gitRevision}
+    \fi
   \fi
-  \edef\gitVersion{\gitDescribe\space(\gitDate)%
+  \DeclareRobustCommand{\gitVersion}{%
+    \ifdefined\href
+      \href{\gitversion@target}{\gitDescribe}%
+    \else
+      \gitDescribe
+    \fi
+    \space(\gitDate)%
     \ifx\gitversion@dirty\@empty\else, with uncommitted changes\fi}
 \fi
+%% build-pdfs.sh looks for this line in the log
+\PackageInfo{gitversion}{\gitStatus}
 
 %% Open the file to which latexmkrc wrote the Git revision, only to have it
 %% recorded as an input file: latexmk then rebuilds the document when the

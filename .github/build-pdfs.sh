@@ -2,7 +2,8 @@
 # Build the DDDs into the given directory; used by workflows/build-pdfs.yml.
 #
 # Builds all numbered DDDs or, for a release tag such as DDD-007_v1.00.00, only
-# that one; any other tag is an error. Some documents contain LaTeX errors but still
+# that one; any other tag is an error. For a release, the version in the document
+# must be that of the tag. Some documents contain LaTeX errors but still
 # give a PDF: those are reported as warnings. A missing PDF, or one without a
 # Git revision, is an error.
 set -u
@@ -10,12 +11,14 @@ outdir=${1:?usage: $0 <output directory>}
 mkdir -p "$outdir"
 
 number='[0-9][0-9][0-9]'
+release=
 if [[ ${GITHUB_REF_TYPE:-} == tag ]]; then
   if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v ]]; then
     echo "::error::Tag '${GITHUB_REF_NAME:-}' is not a release tag of the form DDD-NNN_v..."
     exit 1
   fi
   number=${BASH_REMATCH[1]}
+  release=${GITHUB_REF_NAME#DDD-???_v}
 fi
 
 shopt -s nullglob
@@ -25,6 +28,14 @@ for tex in LOFAR2-DDD-$number-*.tex; do
   [[ $tex == *-obsolete.tex ]] && continue
   built=$((built + 1))
   log=$outdir/${tex%.tex}.log
+  if [[ -n $release ]]; then
+    version=$(sed -n 's/^[^%]*Version \([^} ]*\)}.*/\1/p' "$tex" | head -n 1)
+    if [[ $version != "$release" ]]; then
+      echo "::error file=$tex::The document says version '$version', but the tag is $GITHUB_REF_NAME"
+      status=1
+      continue
+    fi
+  fi
   echo "::group::$tex"
   latexmk -f -interaction=nonstopmode -outdir="$outdir" "$tex"
   echo "::endgroup::"
@@ -34,6 +45,9 @@ for tex in LOFAR2-DDD-$number-*.tex; do
     status=1
   elif grep -q 'Package gitversion Warning' "$log"; then
     echo "::error file=$tex::The PDF has no Git revision"
+    status=1
+  elif [[ -n $release ]] && ! grep -qF "Package gitversion Info: Release $release on input" "$log"; then
+    echo "::error file=$tex::The title page does not say 'Release $release'"
     status=1
   elif ((errors)); then
     echo "::warning file=$tex::PDF built with $errors LaTeX error(s), see the log"
