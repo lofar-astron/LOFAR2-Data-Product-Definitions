@@ -10,7 +10,7 @@ name: Build PDFs
 on:
   push:
     branches: [main]
-    tags: ['DDD-[0-9]*_v*']
+    tags: ['DDD-[0-9][0-9][0-9]_v*']
   pull_request:
   workflow_dispatch:
 
@@ -20,7 +20,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # A fixed TeX Live version, so that builds are reproducible. It must include
+    # The TeX Live 2025 packages in this image are frozen; the image itself is
+    # still rebuilt now and then with operating system updates. It must include
     # the jsonparse package (TeX Live 2024 or later).
     container: texlive/texlive:TL2025-historic
     steps:

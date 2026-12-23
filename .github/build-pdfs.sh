@@ -1,8 +1,8 @@
 #!/bin/bash
 # Build the DDDs into the given directory; used by workflows/build-pdfs.yml.
 #
-# Builds all numbered DDDs or, if GITHUB_REF_NAME is a release tag such as
-# DDD-007_v1.00.00, only that one. Some documents contain LaTeX errors but still
+# Builds all numbered DDDs or, for a release tag such as DDD-007_v1.00.00, only
+# that one; any other tag is an error. Some documents contain LaTeX errors but still
 # give a PDF: those are reported as warnings. A missing PDF, or one without a
 # Git revision, is an error.
 set -u
@@ -10,7 +10,11 @@ outdir=${1:?usage: $0 <output directory>}
 mkdir -p "$outdir"
 
 number='[0-9][0-9][0-9]'
-if [[ ${GITHUB_REF_TYPE:-} == tag && ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v ]]; then
+if [[ ${GITHUB_REF_TYPE:-} == tag ]]; then
+  if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v ]]; then
+    echo "::error::Tag '${GITHUB_REF_NAME:-}' is not a release tag of the form DDD-NNN_v..."
+    exit 1
+  fi
   number=${BASH_REMATCH[1]}
 fi
 
