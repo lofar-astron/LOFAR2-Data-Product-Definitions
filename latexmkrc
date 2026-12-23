@@ -16,14 +16,14 @@ $pdf_mode = 4;
         # Changes to tracked files only; untracked files are ignored.
         $ENV{DDD_GIT_DIRTY} = 1
             if `git status --porcelain --untracked-files=no 2>$null`;
-        # Each document has its own release tags, DDD-NNN_v... Describe HEAD
+        # Each document has its own release tags, DDD-NNN_vX.YY.ZZ. Describe HEAD
         # relative to those of every document that has any; gitversion.sty
         # picks the right one.
-        my %numbers = map { /^DDD-(\d{3})_v/ ? ($1 => 1) : () }
-            `git tag --list "DDD-*_v*" 2>$null`;
+        my %numbers = map { /^DDD-(\d{3})_v\d/ ? ($1 => 1) : () }
+            `git tag --list "DDD-*_v[0-9]*" 2>$null`;
         for my $n (sort keys %numbers) {
-            chomp(my $describe = `git describe --tags --match "DDD-${n}_v*" 2>$null`);
-            chomp(my $tag = `git describe --tags --abbrev=0 --match "DDD-${n}_v*" 2>$null`);
+            chomp(my $describe = `git describe --tags --match "DDD-${n}_v[0-9]*" 2>$null`);
+            chomp(my $tag = `git describe --tags --abbrev=0 --match "DDD-${n}_v[0-9]*" 2>$null`);
             next unless $describe && $tag;
             $ENV{"DDD_GIT_DESCRIBE_$n"} = $describe;
             $ENV{"DDD_GIT_TAG_$n"} = $tag;

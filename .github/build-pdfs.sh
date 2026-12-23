@@ -13,12 +13,12 @@ mkdir -p "$outdir"
 number='[0-9][0-9][0-9]'
 release=
 if [[ ${GITHUB_REF_TYPE:-} == tag ]]; then
-  if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v ]]; then
-    echo "::error::Tag '${GITHUB_REF_NAME:-}' is not a release tag of the form DDD-NNN_v..."
+  if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v([0-9].*)$ ]]; then
+    echo "::error::Tag '${GITHUB_REF_NAME:-}' is not a release tag of the form DDD-NNN_vX.YY.ZZ"
     exit 1
   fi
   number=${BASH_REMATCH[1]}
-  release=${GITHUB_REF_NAME#DDD-???_v}
+  release=${BASH_REMATCH[2]}
 fi
 
 shopt -s nullglob
