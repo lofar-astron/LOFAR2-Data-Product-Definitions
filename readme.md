@@ -26,7 +26,14 @@ Ongoing issues:
 
 
 #### Git revision on the title page
-The title page shows the Git revision the PDF was built from, e.g. "Git revision: fb98b5f (2026-12-23)", with a note if there were uncommitted changes. This is done by `gitversion.sty`, which gets the revision from `latexmkrc`. It only works for PDFs built with `latexmk` in a clone of this repository. Overleaf has no access to the Git history, so there the title page says "not available". Build released PDFs locally, from a clean checkout. The document's own version number (`Version x.yy.zz`) is still maintained by hand.
+The title page shows the Git revision the PDF was built from, e.g. "Git revision: fb98b5f (2026-12-23)", with a note if there were uncommitted changes. This is done by `gitversion.sty`, which gets the revision from `latexmkrc`. It only works for PDFs built with `latexmk` in a clone of this repository. Overleaf has no access to the Git history, so there the title page says "not available". Use the PDFs built by GitHub (see below) for anything you hand out. The document's own version number (`Version x.yy.zz`) is still maintained by hand.
+
+#### Official PDFs
+GitHub builds the PDFs with the workflow `.github/workflows/build-pdfs.yml`:
+- After every push to `main` (including a sync from Overleaf) and for every pull request, it builds all documents. Download the PDFs from the workflow run: Actions -> Build PDFs -> the run -> Artifacts -> pdfs.
+- When a release tag such as `DDD-007_v1.00.00` is pushed, it builds only that document and attaches the PDF to the GitHub release of that tag, which it creates if needed.
+
+LaTeX errors in a document are shown as warnings, as long as there is a PDF. PDFs made on Overleaf are for previewing only.
 
 #### Contributors:
 The LOFAR 2.0 Data Working Group
