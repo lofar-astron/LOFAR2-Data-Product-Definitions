@@ -25,6 +25,9 @@ Ongoing issues:
 
 
 
+#### Git revision on the title page
+The title page shows the Git revision the PDF was built from, e.g. "Git revision: fb98b5f (2026-12-23)", with a note if there were uncommitted changes. This is done by `gitversion.sty`, which gets the revision from `latexmkrc`. It only works for PDFs built with `latexmk` in a clone of this repository. Overleaf has no access to the Git history, so there the title page says "not available". Build released PDFs locally, from a clean checkout. The document's own version number (`Version x.yy.zz`) is still maintained by hand.
+
 #### Contributors:
 The LOFAR 2.0 Data Working Group
 Sander ter Veen

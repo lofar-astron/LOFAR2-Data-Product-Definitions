@@ -1,0 +1,54 @@
+%% gitversion.sty
+%%
+%% Typeset the Git revision a document was built from. Replaces the
+%% \svnInfo... macros of svninfo.sty.
+%%
+%% Usage:
+%%   \usepackage{gitversion}
+%%   \gitVersion    e.g. "fb98b5f (2026-12-23)", followed by ", with uncommitted
+%%                  changes" if tracked files differ from that commit
+%%   \gitRevision   abbreviated commit hash
+%%   \gitDate       commit date (YYYY-MM-DD)
+%%
+%% The revision is that of the whole repository, so it also covers the shared
+%% tables, schemas and figures. It comes from environment variables set in
+%% latexmkrc, and reading those takes LuaLaTeX: build with latexmk, not with a
+%% bare lualatex. If they are not set (e.g. on Overleaf), or with another
+%% engine, all three macros typeset "not available".
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{gitversion}[2026/12/23 v0.1 Git revision of a document]
+
+\RequirePackage{iftex}
+
+\ifluatex
+  \newcommand{\gitversion@env}[1]{\directlua{tex.sprint(-2, os.getenv("#1") or "")}}
+\else
+  \newcommand{\gitversion@env}[1]{}
+\fi
+
+\edef\gitRevision{\gitversion@env{DDD_GIT_HASH}}
+\edef\gitDate{\gitversion@env{DDD_GIT_DATE}}
+\edef\gitversion@dirty{\gitversion@env{DDD_GIT_DIRTY}}
+\edef\gitversion@log{\gitversion@env{DDD_GIT_LOG}}
+
+\ifx\gitRevision\@empty
+  \PackageWarningNoLine{gitversion}{No Git revision available. Build with latexmk
+    in a Git clone to include it}
+  \def\gitRevision{not available}
+  \def\gitDate{not available}
+  \def\gitVersion{not available}
+\else
+  \edef\gitVersion{\gitRevision\space(\gitDate)%
+    \ifx\gitversion@dirty\@empty\else, with uncommitted changes\fi}
+\fi
+
+%% Open Git's log of HEAD, only to have it recorded as an input file: latexmk
+%% then rebuilds the document after a commit or checkout, even if none of the
+%% document's own files changed.
+\ifx\gitversion@log\@empty\else
+  \openin\@inputcheck={\gitversion@log}\relax
+  \closein\@inputcheck
+\fi
+
+\endinput
