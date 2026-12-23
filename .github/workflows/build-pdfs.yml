@@ -1,0 +1,71 @@
+# Build the PDFs of the DDDs from a Git checkout, so that their title page shows
+# the Git revision (see gitversion.sty).
+#
+# - Push to main, pull request or manual run: builds all DDDs; the PDFs can be
+#   downloaded from the summary page of the workflow run.
+# - Push of a release tag, e.g. DDD-007_v1.00.00: builds only that document and
+#   attaches the PDF to the GitHub release of that tag.
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    tags: ['DDD-[0-9]*_v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # A fixed TeX Live version, so that builds are reproducible. It must include
+    # the jsonparse package (TeX Live 2024 or later).
+    container: texlive/texlive:TL2025-historic
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # For a pull request, build its last commit instead of the temporary
+          # merge commit, whose hash is of no use on a title page.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Build PDFs
+        shell: bash
+        run: |
+          # In a container, Git refuses to read the checkout without this.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          .github/build-pdfs.sh build
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pdfs
+          path: build/*.pdf
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: logs
+          path: build/*.log
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pdfs
+          path: pdfs
+
+      - name: Attach PDF to the release
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes ""
+          gh release upload "$GITHUB_REF_NAME" pdfs/*.pdf --clobber
