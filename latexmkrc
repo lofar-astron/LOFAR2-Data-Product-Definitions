@@ -8,7 +8,7 @@ $pdf_mode = 4;
 {
     use File::Spec;
     my $null = File::Spec->devnull();
-    delete @ENV{qw(DDD_GIT_HASH DDD_GIT_DATE DDD_GIT_DIRTY DDD_GIT_LOG)};
+    delete @ENV{grep { /^DDD_GIT_/ } keys %ENV};
     my ($hash, $date) = split ' ', (`git log -1 --format="%h %cs" 2>$null` // '');
     if ($hash && $date) {
         $ENV{DDD_GIT_HASH} = $hash;
@@ -16,7 +16,27 @@ $pdf_mode = 4;
         # Changes to tracked files only; untracked files are ignored.
         $ENV{DDD_GIT_DIRTY} = 1
             if `git status --porcelain --untracked-files=no 2>$null`;
-        # Changes with every commit or checkout; see gitversion.sty.
-        chomp($ENV{DDD_GIT_LOG} = `git rev-parse --git-path logs/HEAD 2>$null`);
+        # Each document has its own release tags, DDD-NNN_vX.YY.ZZ. Describe HEAD
+        # relative to those of every document that has any; gitversion.sty
+        # picks the right one.
+        my %numbers = map { /^DDD-(\d{3})_v\d/ ? ($1 => 1) : () }
+            `git tag --list "DDD-*_v[0-9]*" 2>$null`;
+        for my $n (sort keys %numbers) {
+            chomp(my $describe = `git describe --tags --match "DDD-${n}_v[0-9]*" 2>$null`);
+            chomp(my $tag = `git describe --tags --abbrev=0 --match "DDD-${n}_v[0-9]*" 2>$null`);
+            next unless $describe && $tag;
+            $ENV{"DDD_GIT_DESCRIBE_$n"} = $describe;
+            $ENV{"DDD_GIT_TAG_$n"} = $tag;
+        }
+        # Also write all this to a file in the .git directory. gitversion.sty
+        # opens it, so that latexmk sees it as an input file and rebuilds the
+        # document after e.g. a commit or a new tag.
+        my $info = join '', map { "$_=$ENV{$_}\n" } sort grep { /^DDD_GIT_/ } keys %ENV;
+        chomp(my $file = `git rev-parse --git-path ddd-gitversion 2>$null`);
+        if (open my $fh, '>', $file) {
+            print $fh $info;
+            close $fh;
+            $ENV{DDD_GIT_FILE} = $file;
+        }
     }
 }
