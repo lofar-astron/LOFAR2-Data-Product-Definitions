@@ -1,0 +1,72 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lofar2-ddd}[2026/12/23 Style for the LOFAR2-DDD documents]
+
+%% Contains only what the LOFAR2-DDD-*.tex documents and the files in
+%% common_tables share. Load packages that only one document needs in that
+%% document itself.
+
+%% ------------------------------------------------------------------------------
+%% Packages
+
+\RequirePackage{fancyhdr}       % page header and footer
+\RequirePackage{float}          % [H] placement of floats
+\RequirePackage{supertabular}   % tables that span multiple pages
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage[colorlinks=true,urlcolor=cyan]{hyperref}
+
+%% ------------------------------------------------------------------------------
+%% Page layout
+%%
+%% Change the text width before setting up the header and footer, because
+%% fancyhdr uses the current value.
+
+\advance\hoffset -0.75cm
+\advance\textwidth 1.5cm
+
+\pagestyle{fancy}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[RE,RO]{Page \thepage}
+
+%% Documents can override the left and right footer
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[C]{}
+\fancyfoot[LE,LO]{\textsc{lofar} Project}
+\fancyfoot[RE,RO]{Page \thepage}
+
+%% ------------------------------------------------------------------------------
+%% Text macros
+
+\newcommand{\cla}{Common LOFAR Attributes}
+\newcommand{\cpp}{\textsc{C}\texttt{++}}
+\newcommand{\glossaryname}{Glossary of terms}
+\newcommand{\lopestools}{\textsc{lopes}--\texttt{Tools}}
+
+%% Vectors in bold instead of with an arrow
+\renewcommand{\vec}[1]{\mathbf{#1}}
+
+%% ------------------------------------------------------------------------------
+%% Editorial comment, shown in red between large brackets
+
+\newenvironment{comment}{%
+  \begin{displaymath}
+    \left[ \qquad
+      \begin{minipage}[h]{.8\linewidth}
+        \color{red}
+        \textbf{Comment:} \newline
+}{%
+      \end{minipage}
+    \qquad \right]
+  \end{displaymath}
+}
+
+%% ------------------------------------------------------------------------------
+%% Hyphenation
+
+%% Allow line breaks in words that contain a slash. The old usg.sty did this
+%% unintentionally, by loading the listings package; keep it, so that the line
+%% breaks in existing documents do not change.
+\lccode`\/=`\/
+
+\endinput

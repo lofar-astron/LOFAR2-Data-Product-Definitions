@@ -4,6 +4,14 @@ This repository is intended to host the formal definitions of the data products 
 #### Contributing and editing
 The LaTeX documents in this github repository are synced from an existing Overleaf project. Please add new documents and edit them on Overleaf only. You can commit your changes to github via (on Overleaf): Menu -> github -> Commit to github. Access to the Overleaf project needs to be requested from Marcel Loose, Sander ter Veen and Henrik Edler (subject to change).
 
+#### Building the documents locally
+The LOFAR2-DDD documents need the LaTeX package [jsonparse](https://ctan.org/pkg/jsonparse). Recent TeX Live versions include it; on Ubuntu 25.10 and later it is part of `texlive-latex-extra`. It is missing from that package on Ubuntu 24.04 and Linux Mint 22. In that case, download `jsonparse.sty` from CTAN and put it in your personal TeX directory:
+
+```bash
+mkdir -p ~/texmf/tex/latex/jsonparse
+cp jsonparse.sty ~/texmf/tex/latex/jsonparse/
+```
+
 #### Creating a new document
 To create your new document, you can start from the LOFAR2-DDD-XXX-template.tex or LOFAR2-DDD-XXX-EXAMPLE.tex document. Create a new document and then copy the contents in this document. Then fill in the content. 
 
