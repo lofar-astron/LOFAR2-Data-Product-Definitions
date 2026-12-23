@@ -17,7 +17,9 @@ DDD-003, DDD-007 and DDD-009 have not changed since their tags, and their versio
 
 ### 2. Tag the releases
 
-- [ ] **DDD-001** (version 1.01.02, tag 1.01.00): the document looks right, as its change record has an entry for 1.01.02 (2026-11-04), but the tag is missing. Commit `2d5a5dd` matches it; confirm this and tag it as `DDD-001_v1.01.02`.
+- [ ] **DDD-001** (version 1.01.02, tag 1.01.00): the document looks right, as its change record has an entry for 1.01.02 (2026-11-04), but the tag is missing. Choose which commit to tag as `DDD-001_v1.01.02`:
+  - Commit `2d5a5dd`, which introduced this version. This only records the release: the commit predates `gitversion.sty` and the `Build PDFs` workflow, so GitHub does not build a PDF or create a release for it.
+  - A commit on `main` that contains the workflow, as long as the document is still at 1.01.02. GitHub then builds the PDF, with "Release 1.01.02" on the title page, and attaches it to the release.
 - [ ] Tag the other documents as needed after step 1.
 
 ### 3. Switch the title page to the tags
