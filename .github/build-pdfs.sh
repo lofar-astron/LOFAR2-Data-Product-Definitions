@@ -13,7 +13,7 @@ mkdir -p "$outdir"
 number='[0-9][0-9][0-9]'
 release=
 if [[ ${GITHUB_REF_TYPE:-} == tag ]]; then
-  if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v([0-9].*)$ ]]; then
+  if [[ ! ${GITHUB_REF_NAME:-} =~ ^DDD-([0-9]{3})_v([0-9]{1,2}\.[0-9]{2}\.[0-9]{2})$ ]]; then
     echo "::error::Tag '${GITHUB_REF_NAME:-}' is not a release tag of the form DDD-NNN_vX.YY.ZZ"
     exit 1
   fi
@@ -43,8 +43,8 @@ for tex in LOFAR2-DDD-$number-*.tex; do
   if [[ ! -s $outdir/${tex%.tex}.pdf ]]; then
     echo "::error file=$tex::No PDF was produced"
     status=1
-  elif grep -q 'Package gitversion Warning' "$log"; then
-    echo "::error file=$tex::The PDF has no Git revision"
+  elif ! grep -qF 'Package gitversion Info: Git revision ' "$log"; then
+    echo "::error file=$tex::The document does not show its Git revision (see \\gitVersion in gitversion.sty)"
     status=1
   elif [[ -n $release ]] && ! grep -qF "Package gitversion Info: Release $release on input" "$log"; then
     echo "::error file=$tex::The document does not say 'Release $release' (see \\gitStatus in gitversion.sty)"

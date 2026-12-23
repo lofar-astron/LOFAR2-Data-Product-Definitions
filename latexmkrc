@@ -18,12 +18,15 @@ $pdf_mode = 4;
             if `git status --porcelain --untracked-files=no 2>$null`;
         # Each document has its own release tags, DDD-NNN_vX.YY.ZZ. Describe HEAD
         # relative to those of every document that has any; gitversion.sty
-        # picks the right one.
-        my %numbers = map { /^DDD-(\d{3})_v\d/ ? ($1 => 1) : () }
-            `git tag --list "DDD-*_v[0-9]*" 2>$null`;
+        # picks the right one. Other tags, e.g. DDD-NNN_vX.YY.ZZ-rc1, are ignored.
+        my %numbers = map { /^DDD-(\d{3})_v\d{1,2}\.\d\d\.\d\d$/ ? ($1 => 1) : () }
+            `git tag --list "DDD-*_v*" 2>$null`;
         for my $n (sort keys %numbers) {
-            chomp(my $describe = `git describe --tags --match "DDD-${n}_v[0-9]*" 2>$null`);
-            chomp(my $tag = `git describe --tags --abbrev=0 --match "DDD-${n}_v[0-9]*" 2>$null`);
+            # The same format as Git patterns, for X of one and of two digits
+            my $match = join ' ', map { qq(--match "DDD-${n}_v$_.[0-9][0-9].[0-9][0-9]") }
+                '[0-9]', '[0-9][0-9]';
+            chomp(my $describe = `git describe --tags $match 2>$null`);
+            chomp(my $tag = `git describe --tags --abbrev=0 $match 2>$null`);
             next unless $describe && $tag;
             $ENV{"DDD_GIT_DESCRIBE_$n"} = $describe;
             $ENV{"DDD_GIT_TAG_$n"} = $tag;

@@ -31,7 +31,7 @@ The title page shows the Git revision the PDF was built from, e.g. "Git revision
 #### Official PDFs
 GitHub builds the PDFs with the workflow `.github/workflows/build-pdfs.yml`:
 - After every push to `main` (including a sync from Overleaf) and for every pull request, it builds all documents. Download the PDFs from the workflow run: Actions -> Build PDFs -> the run -> Artifacts -> pdfs.
-- When a release tag such as `DDD-007_v1.00.00` is pushed, it builds only that document and attaches the PDF to the GitHub release of that tag, which it creates if needed. The build fails if the version in the document differs from the version in the tag.
+- When a release tag such as `DDD-007_v1.00.00` is pushed (always `DDD-NNN_vX.YY.ZZ`; other tags, e.g. with `-rc1`, are ignored), it builds only that document and attaches the PDF to the GitHub release of that tag, which it creates if needed. The build fails if the version in the document differs from the version in the tag.
 
 LaTeX errors in a document are shown as warnings, as long as there is a PDF. PDFs made on Overleaf are for previewing only.
 

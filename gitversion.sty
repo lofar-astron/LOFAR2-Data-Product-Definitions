@@ -26,7 +26,8 @@
 %% engine, \gitStatus is "Draft" and the others typeset "not available".
 %%
 %% The release tags of a document are those of the form DDD-NNN_vX.YY.ZZ, where
-%% NNN is the document number in the file name (LOFAR2-DDD-NNN-...).
+%% NNN is the document number in the file name (LOFAR2-DDD-NNN-...). Other tags,
+%% e.g. DDD-NNN_vX.YY.ZZ-rc1, are ignored.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{gitversion}[2026/12/23 v0.3 Git revision of a document]
@@ -83,7 +84,10 @@
       \edef\gitversion@target{\gitversion@url/compare/\gitversion@tag...\gitRevision}
     \fi
   \fi
+  %% Also write the revision to the log when it is typeset: build-pdfs.sh uses
+  %% that to check that every document shows its revision.
   \DeclareRobustCommand{\gitVersion}{%
+    \PackageInfo{gitversion}{Git revision \gitDescribe}%
     \ifdefined\href
       \href{\gitversion@target}{\gitDescribe}%
     \else
