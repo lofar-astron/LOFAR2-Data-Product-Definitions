@@ -102,13 +102,7 @@ ICD-SUBBAND: LOFAR-USG-ICD-SUBBAND.tex packages
 	ps2pdf LOFAR-USG-ICD-SUBBAND.ps LOFAR-USG-ICD-SUBBAND.pdf
 
 # ------------------------------------------------------------------------------
-# Symbolic links to LaTeX style files
-
-usg.sty: ../usg.sty
-	ln -s ../usg.sty
-
-svninfo.sty: ../svninfo.sty
-	ln -s ../svninfo.sty
+# LaTeX style files
 
 packages: usg.sty svninfo.sty
 
@@ -126,7 +120,7 @@ graphics:
 
 clean:
 	rm -f *~
-	rm -f *.log *.aux *.ps1 *.sty
+	rm -f *.log *.aux *.ps1
 	rm -f figures/*~
 	for SOURCE in $(TEXSOURCES) ; do \
 		for FILE in $(TEXFILES) ; do \
