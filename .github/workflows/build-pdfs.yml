@@ -30,6 +30,8 @@ jobs:
           # For a pull request, build its last commit instead of the temporary
           # merge commit, whose hash is of no use on a title page.
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The full history with all tags, needed for "git describe".
+          fetch-depth: 0
 
       - name: Build PDFs
         shell: bash

@@ -26,7 +26,7 @@ Ongoing issues:
 
 
 #### Git revision on the title page
-The title page shows the Git revision the PDF was built from, e.g. "Git revision: fb98b5f (2026-12-23)", with a note if there were uncommitted changes. This is done by `gitversion.sty`, which gets the revision from `latexmkrc`. It only works for PDFs built with `latexmk` in a clone of this repository. Overleaf has no access to the Git history, so there the title page says "not available". Use the PDFs built by GitHub (see below) for anything you hand out. The document's own version number (`Version x.yy.zz`) is still maintained by hand.
+The title page shows the Git revision the PDF was built from, e.g. "Git revision: DDD-007_v1.00.00-9-gad4582d (2026-12-23)". This is the output of `git describe` for the document's own release tags: the last tag, the number of commits in the repository since then (not only those that changed this document), and the commit hash after the `g`. A PDF built from the tagged commit itself only shows the tag; a document without release tags only shows the commit hash. Uncommitted changes are mentioned as well. This is done by `gitversion.sty`, which gets the revision from `latexmkrc`. It only works for PDFs built with `latexmk` in a clone of this repository. Overleaf has no access to the Git history, so there the title page says "not available". Use the PDFs built by GitHub (see below) for anything you hand out. The document's own version number (`Version x.yy.zz`) is still maintained by hand.
 
 #### Official PDFs
 GitHub builds the PDFs with the workflow `.github/workflows/build-pdfs.yml`:

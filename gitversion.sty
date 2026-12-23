@@ -5,8 +5,13 @@
 %%
 %% Usage:
 %%   \usepackage{gitversion}
-%%   \gitVersion    e.g. "fb98b5f (2026-12-23)", followed by ", with uncommitted
-%%                  changes" if tracked files differ from that commit
+%%   \gitVersion    \gitDescribe and \gitDate, e.g. "DDD-007_v1.00.00-9-gad4582d
+%%                  (2026-12-23)", followed by ", with uncommitted changes" if
+%%                  tracked files differ from that commit
+%%   \gitDescribe   output of "git describe" for the release tags of this
+%%                  document: the last tag, the number of commits since then and
+%%                  the commit hash; only the tag if that commit itself is
+%%                  tagged, only the hash if there is no such tag
 %%   \gitRevision   abbreviated commit hash
 %%   \gitDate       commit date (YYYY-MM-DD)
 %%
@@ -14,40 +19,51 @@
 %% tables, schemas and figures. It comes from environment variables set in
 %% latexmkrc, and reading those takes LuaLaTeX: build with latexmk, not with a
 %% bare lualatex. If they are not set (e.g. on Overleaf), or with another
-%% engine, all three macros typeset "not available".
+%% engine, all macros typeset "not available".
+%%
+%% The release tags of a document are those that start with DDD-NNN_v, where NNN
+%% is the document number in the file name (LOFAR2-DDD-NNN-...).
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{gitversion}[2026/12/23 v0.1 Git revision of a document]
+\ProvidesPackage{gitversion}[2026/12/23 v0.2 Git revision of a document]
 
 \RequirePackage{iftex}
 
 \ifluatex
   \newcommand{\gitversion@env}[1]{\directlua{tex.sprint(-2, os.getenv("#1") or "")}}
+  \edef\gitversion@number{\directlua{
+    tex.sprint(-2, string.match(tex.jobname, "DDD[-]([0-9][0-9][0-9])") or "")}}
 \else
   \newcommand{\gitversion@env}[1]{}
+  \let\gitversion@number\@empty
 \fi
 
 \edef\gitRevision{\gitversion@env{DDD_GIT_HASH}}
 \edef\gitDate{\gitversion@env{DDD_GIT_DATE}}
 \edef\gitversion@dirty{\gitversion@env{DDD_GIT_DIRTY}}
-\edef\gitversion@log{\gitversion@env{DDD_GIT_LOG}}
+\edef\gitversion@file{\gitversion@env{DDD_GIT_FILE}}
+\edef\gitDescribe{\gitversion@env{DDD_GIT_DESCRIBE_\gitversion@number}}
 
 \ifx\gitRevision\@empty
   \PackageWarningNoLine{gitversion}{No Git revision available. Build with latexmk
     in a Git clone to include it}
   \def\gitRevision{not available}
+  \def\gitDescribe{not available}
   \def\gitDate{not available}
   \def\gitVersion{not available}
 \else
-  \edef\gitVersion{\gitRevision\space(\gitDate)%
+  \ifx\gitDescribe\@empty
+    \let\gitDescribe\gitRevision
+  \fi
+  \edef\gitVersion{\gitDescribe\space(\gitDate)%
     \ifx\gitversion@dirty\@empty\else, with uncommitted changes\fi}
 \fi
 
-%% Open Git's log of HEAD, only to have it recorded as an input file: latexmk
-%% then rebuilds the document after a commit or checkout, even if none of the
-%% document's own files changed.
-\ifx\gitversion@log\@empty\else
-  \openin\@inputcheck={\gitversion@log}\relax
+%% Open the file to which latexmkrc wrote the Git revision, only to have it
+%% recorded as an input file: latexmk then rebuilds the document when the
+%% revision changes, even if none of the document's own files did.
+\ifx\gitversion@file\@empty\else
+  \openin\@inputcheck={\gitversion@file}\relax
   \closein\@inputcheck
 \fi
 
